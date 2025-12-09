@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Singapore Web Design Chatbot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f6f7fb; }
+    .chat-container {
+      max-width: 420px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      padding: 24px;
+    }
+    .chat-title {
+      text-align: center;
+      font-size: 24px;
+      color: #244881;
+      margin-bottom: 16px;
+    }
+    .chat-box {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #e2e2e2;
+      border-radius: 4px;
+      background: #f9f9fe;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    .chat-msg { margin: 8px 0; }
+    .user { text-align: right; }
+    .bot { text-align: left; color: #222; }
+    .chat-input-area {
+      display: flex;
+      gap: 6px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #b5b5b5;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+    button {
+      padding: 8px 28px;
+      background: #244881;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:active { background: #172d4d; }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-title">SG Web Design Chatbot</div>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg bot">
+        Hello! I’m your Singapore web design assistant.<br>
+        Tell me about your business and website needs.
+      </div>
+    </div>
+    <form class="chat-input-area" id="chatForm" autocomplete="off">
+      <input type="text" id="userInput" placeholder="Type your question or requirement..." required autofocus>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script>
+    const chatBox = document.getElementById('chatBox');
+    const chatForm = document.getElementById('chatForm');
+    const userInput = document.getElementById('userInput');
+
+    // Simple static Q&A for demo
+    function getBotResponse(msg) {
+      msg = msg.toLowerCase();
+      if (msg.includes('e-commerce')) {
+        return "To set up an e-commerce site in Singapore, consider features like a shopping cart, payment gateways (PayNow, stripe, etc.), inventory management, and local SEO for Singapore audience.";
+      }
+      if (msg.includes('startup') || msg.includes('small business')) {
+        return "For SMEs and startups in Singapore, a simple yet professional website highlighting your services, team, and contact info is ideal. Would you like to add booking/contact forms?";
+      }
+      if (msg.includes('cost') || msg.includes('price')) {
+        return "Website costs in Singapore vary based on complexity. Brochure sites start from SGD 800–2000, e-commerce sites from SGD 2000+. Would you like a detailed quote?";
+      }
+      if (msg.includes('responsive') || msg.includes('mobile')) {
+        return "Absolutely! All modern websites in Singapore should be mobile-friendly and responsive to fit phones and tablets.";
+      }
+      if (msg.includes('seo')) {
+        return "We offer SEO services tailored for Singapore businesses—making your site visible for local searches. Would you like advice on SEO best practices?";
+      }
+      if (msg.includes('domain') || msg.includes('hosting')) {
+        return "We can help you register a .com.sg or .sg domain and set up local web hosting. Would you like help with this?";
+      }
+      if (msg.includes('contact') || msg.includes('email')) {
+        return "Contact and enquiry forms can be added to your website, and we can set up a professional email address with your domain.";
+      }
+      if (msg.includes('example') || msg.includes('portfolio')) {
+        return "You can view examples of Singapore business websites at https://www.webdesignsingapore.sg/portfolio/ or let me know your industry for samples.";
+      }
+      // Default response:
+      return "Thank you for your question! Please share more details about your business and website requirements (e.g., features, type of business, preferred style), and I’ll provide tailored suggestions for the Singapore market.";
+    }
+
+    chatForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const msg = userInput.value.trim();
+      if (!msg) return;
+      // Show user message
+      appendMessage('user', msg);
+      userInput.value = "";
+      setTimeout(() => {
+        // Show bot response
+        appendMessage('bot', getBotResponse(msg));
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 450);
+    });
+
+    function appendMessage(sender, text) {
+      const div = document.createElement('div');
+      div.className = 'chat-msg ' + sender;
+      div.innerHTML = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
